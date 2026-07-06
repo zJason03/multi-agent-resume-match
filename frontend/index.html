@@ -1,0 +1,128 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>多 Agent 简历优化与岗位匹配平台</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <aside class="sidebar">
+        <header class="brand">
+          <div class="brand-mark">MA</div>
+          <div>
+            <h1>多 Agent 岗位匹配</h1>
+            <p>简历优化 · JD 解析 · 面试准备</p>
+          </div>
+        </header>
+
+        <section class="panel compact">
+          <label for="candidateName">候选人</label>
+          <input id="candidateName" />
+          <label for="targetPosition">目标岗位</label>
+          <input id="targetPosition" />
+          <label class="switch-row">
+            <span>LLM 增强</span>
+            <input id="useLlm" type="checkbox" checked />
+          </label>
+        </section>
+
+        <section class="panel">
+          <div class="panel-title">
+            <h2>简历输入</h2>
+            <label class="upload-button">
+              上传
+              <input
+                id="resumeFile"
+                type="file"
+                accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+              />
+            </label>
+          </div>
+          <textarea id="resumeText" spellcheck="false"></textarea>
+        </section>
+
+        <section class="panel">
+          <div class="panel-title">
+            <h2>岗位 JD</h2>
+          </div>
+          <textarea id="jobText" spellcheck="false"></textarea>
+        </section>
+
+        <button id="runButton" class="primary-button">运行多 Agent 工作流</button>
+        <p id="statusText" class="status-text">等待输入</p>
+      </aside>
+
+      <section class="workspace">
+        <header class="topbar">
+          <div>
+            <h2>工作流分析台</h2>
+            <p id="modeText">未运行</p>
+          </div>
+          <button id="copyReport" class="secondary-button">复制报告</button>
+        </header>
+
+        <section class="score-band">
+          <div class="score-main">
+            <span id="overallScore">--</span>
+            <small>综合匹配分</small>
+          </div>
+          <div class="score-grid">
+            <div><strong id="skillScore">--</strong><span>技能</span></div>
+            <div><strong id="projectScore">--</strong><span>项目</span></div>
+            <div><strong id="coverageScore">--</strong><span>关键词覆盖</span></div>
+          </div>
+        </section>
+
+        <section class="flow-section">
+          <h3>Agent 执行链路</h3>
+          <div id="agentFlow" class="agent-flow"></div>
+        </section>
+
+        <section class="result-grid">
+          <article class="result-card">
+            <h3>关键词命中</h3>
+            <div id="matchedKeywords" class="tag-list"></div>
+            <h4>建议补齐</h4>
+            <div id="missingKeywords" class="tag-list warn"></div>
+          </article>
+
+          <article class="result-card">
+            <h3>风险与建议</h3>
+            <ul id="riskList"></ul>
+          </article>
+
+          <article class="result-card wide">
+            <h3>简历改写</h3>
+            <div id="rewriteBox" class="markdown-box"></div>
+          </article>
+
+          <article class="result-card">
+            <h3>HR 打招呼语</h3>
+            <div id="greetingsBox" class="markdown-box"></div>
+          </article>
+
+          <article class="result-card">
+            <h3>面试准备</h3>
+            <div id="interviewBox" class="markdown-box"></div>
+          </article>
+
+          <article class="result-card wide">
+            <h3>最终报告</h3>
+            <pre id="finalReport"></pre>
+          </article>
+        </section>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
+
+
+
+
+
+
+
