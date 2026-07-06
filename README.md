@@ -196,7 +196,3 @@ git grep -n "OPENAI_API_KEY\|password\|secret\|token" HEAD
 - 增加多模型对比与提示词版本管理
 - 引入任务队列处理大文件解析
 - 增加 Dockerfile 和 CI 检查流程
-
-## 项目亮点总结
-
-这个项目不是单纯的 Prompt Demo，而是一个覆盖文件解析、模型调用、Agent 编排、评分策略、前端可视化和本地兜底的完整应用闭环。它可以作为 AI Agent 工程能力、LLM 应用落地能力和求职场景产品思维的综合展示项目。
